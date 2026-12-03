@@ -11,7 +11,7 @@ on:
 
 jobs:
   Nightly-Redis-Pipeline:
-    uses: Netcracker/qubership-test-pipelines/.github/workflows/redis.yaml@b4085e3733259ba3078090ebcec77b2b1853f51b # v1.20.0
+    uses: Netcracker/qubership-test-pipelines/.github/workflows/redis.yaml@4280bec890fb3f291e625b569b397b5e20c311a7 # v1.20.1
     with:
       service_branch: '${{ github.head_ref || github.ref_name }}'
       pipeline_branch: '51e6fa605dd96153f66ed87e676f99ac8fdab094' # v1.18.1 renovate: depName=Netcracker/qubership-test-pipelines
