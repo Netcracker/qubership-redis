@@ -1,16 +1,13 @@
 name: Helm Lint
 
+# TEST: standalone helm-precheck image, built from platform-ci-toolkit's
+# feat/helm-precheck branch (not yet merged, so the branch-tagged image is
+# used here instead of :latest). Revert this file once validated.
+
 on:
   push:
     branches:
-      - main
-    paths:
-      - 'redis-operator/charts/helm/**'
-  pull_request:
-    branches:
       - '**'
-    paths:
-      - 'redis-operator/charts/helm/**'
   workflow_dispatch:
 
 concurrency:
@@ -23,6 +20,9 @@ permissions:
 jobs:
   helm-lint:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/netcracker/helm-precheck:feat_helm-precheck
+      options: --entrypoint=""
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,38 +30,5 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Helm
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-        with:
-          version: v4.3.2
-
-      - name: Set up chart-testing
-        uses: helm/chart-testing-action@720270857a28afd41e2426521a7801db09e9b510 # v2.9.0
-
-      - name: Run chart-testing (list-changed)
-        id: list-changed
-        run: |
-          changed=$(ct list-changed --config .github/ct.yaml --target-branch main)
-          if [[ -n "$changed" ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Run chart-testing (lint)
-        if: steps.list-changed.outputs.changed == 'true'
-        run: ct lint --config .github/ct.yaml --target-branch main
-
-      - name: Render chart and validate manifests with kubeconform
-        if: steps.list-changed.outputs.changed == 'true'
-        run: |
-          rm -rf .helm-render
-          helm template redis-operator redis-operator/charts/helm/redis-operator \
-            --output-dir .helm-render
-
-          docker run --rm -v "$PWD/.helm-render:/manifests:ro" ghcr.io/yannh/kubeconform:v0.8.0 \
-            -strict -summary \
-            -schema-location default \
-            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
-            -ignore-missing-schemas \
-            /manifests
-
-          rm -rf .helm-render
+      - name: Run Helm precheck
+        run: /usr/local/bin/helm-lint.sh "$GITHUB_WORKSPACE"
