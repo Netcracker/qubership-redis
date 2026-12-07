@@ -25,7 +25,34 @@ The prerequisites to deploy DBaaS Redis Operator are as follows:
     - apiGroups:
         - netcracker.com
       resources:
-        - '*'
+        - dbaasredisadapters
+        - dbaasredisadapters/status
+        - dbaasredisadapters/finalizers
+      verbs:
+        - create
+        - get
+        - list
+        - patch
+        - update
+        - watch
+        - delete
+    - apiGroups:
+        - cert-manager.io
+      resources:
+        - certificates
+        - issuers
+      verbs:
+        - create
+        - get
+        - list
+        - patch
+        - update
+        - watch
+        - delete
+    - apiGroups:
+        - dbaas.netcracker.com
+      resources:
+        - physicaldatabases
       verbs:
         - create
         - get
