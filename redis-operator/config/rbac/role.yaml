@@ -5,9 +5,39 @@ metadata:
   name: manager-role
 rules:
 - apiGroups:
-  - netcracker.com
+  - ""
   resources:
-  - dbaasredisadapters
+  - configmaps
+  - persistentvolumeclaims
+  - pods
+  - secrets
+  - serviceaccounts
+  - services
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - deployments/status
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - cert-manager.io
+  resources:
+  - certificates
   verbs:
   - create
   - delete
@@ -19,14 +49,27 @@ rules:
 - apiGroups:
   - netcracker.com
   resources:
+  - dbaasredisadapters
   - dbaasredisadapters/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - netcracker.com
-  resources:
   - dbaasredisadapters/status
   verbs:
+  - create
+  - delete
   - get
+  - list
   - patch
   - update
+  - watch
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - rolebindings
+  - roles
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch

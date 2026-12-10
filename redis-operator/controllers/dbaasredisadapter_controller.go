@@ -41,9 +41,11 @@ type DbaasRedisAdapterReconciler struct {
 	Reconciler reconcile.Reconciler
 }
 
-//+kubebuilder:rbac:groups=netcracker.com,resources=dbaasredisadapters,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=netcracker.com,resources=dbaasredisadapters/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=netcracker.com,resources=dbaasredisadapters/finalizers,verbs=update
+//+kubebuilder:rbac:groups=netcracker.com,resources=dbaasredisadapters;dbaasredisadapters/status;dbaasredisadapters/finalizers,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=cert-manager.io,resources=certificates,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups="",resources=pods;services;persistentvolumeclaims;configmaps;secrets;serviceaccounts,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=apps,resources=deployments;deployments/status,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=rbac.authorization.k8s.io,resources=roles;rolebindings,verbs=get;list;watch;create;update;patch;delete
 
 // Reconcile is part of the main kubernetes reconciliation loop which aims to
 // move the current state of the cluster closer to the desired state.
