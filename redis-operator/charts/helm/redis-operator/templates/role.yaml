@@ -9,7 +9,9 @@ rules:
 - apiGroups:
   - netcracker.com
   resources:
-  - '*'
+  - dbaasredisadapters
+  - dbaasredisadapters/status
+  - dbaasredisadapters/finalizers
   verbs:
   - create
   - get
@@ -21,12 +23,13 @@ rules:
 - apiGroups:
   - cert-manager.io
   resources:
-  - '*'
+  - certificates
   verbs:
   - watch
   - create
   - get
   - list
+  - patch
   - update
   - delete
 - apiGroups:
