@@ -603,6 +603,11 @@ func (adminService *AdministrationService) DropResources(ctx context.Context, re
 		}
 
 		err := core.DeleteRuntimeObject(adminService.kubeClient, obj.object)
+		if err == nil && resourceKind == "Deployment" {
+			// Pods are removed in background after the Deployment, wait until Redis stops accepting connections
+			helper := &core.DefaultKubernetesHelperImpl{Client: adminService.kubeClient}
+			err = helper.WaitForPodsCountByLabel(map[string]string{constants.Name: resourceName}, adminService.namespace, 0, adminService.defaultRedisDbStartWait)
+		}
 
 		if err != nil {
 			logger.Warn(fmt.Sprintf("Error during deleting resource %s with name \"%s\", %+v", resource.Kind, resource.Name, err))
