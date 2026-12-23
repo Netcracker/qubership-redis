@@ -38,7 +38,7 @@ COPY --from=redis /usr/local/bin/redis-cli /usr/bin/redis-cli
 
 COPY --from=builder /src/bin/monitoring-watcher /bin/monitoring-watcher
 USER 1001
-ENTRYPOINT /bin/monitoring-watcher
+ENTRYPOINT ["/bin/monitoring-watcher"]
 
 #ENTRYPOINT ["/sbin/tini", "--"]
 #CMD ["telegraf"]
