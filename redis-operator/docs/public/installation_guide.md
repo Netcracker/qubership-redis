@@ -239,7 +239,6 @@ The list of Redis parameters is specified below.
 | Parameter                                   | Mandatory | Type              | Default | Description                                                                                          |
 | ------------------------------------------- | --------- | ----------------- | ------- | ---------------------------------------------------------------------------------------------------- |
 | `redis.conf`                                | false     | map[string]string |         | The map of the Redis configuration.                                                                  |
-| `redis.flavor`                              | false     | string            | small   | The flavor of redis deployment resources. Possible values are  `small`, `medium`, `large`.           |
 | `redis.tls.enabled`                         | false     | bool              | false   | If TLS needs to be enabled.                                                                          |
 | `redis.tls.tlsPort`                         | false     | int               | 6379    | The port for TLS connections.                                                                        |
 | `redis.tls.generateCerts.enabled`           | false     | bool              | false   | If an integration with Cert Manager needs to be enabled.                                             |
@@ -253,10 +252,10 @@ The list of Redis parameters is specified below.
 | `redis.password`                            | false     | string            | redis   | The password of Redis.                                                                               |
 | `redis.dockerImage`                         | false     | string            | ""      | The Docker image of Redis.                                                                           |
 | `redis.nodeLabels`                          | false     | string            | ""      | The additional node labels for the Redis replica.                                                    |
-| `redis.resources.requests.cpu`              | false     | int               | 150m    | The CPU request of the Redis replica. Ignored if `redis.flavor`` specified.                          |
-| `redis.resources.requests.memory`           | false     | int               | 120Mi   | The memory request of the Redis replica. Ignored if `redis.flavor`` specified.                       |
-| `redis.resources.limits.cpu`                | false     | int               | 250m    | The CPU limit of the Redis replica. Ignored if `redis.flavor`` specified.                            |
-| `redis.resources.limits.memory`             | false     | int               | 250Mi   | The memory limit of the Redis replica. Ignored if `redis.flavor`` specified.                         |
+| `redis.resources.requests.cpu`              | false     | int               | 125m    | The CPU request of the Redis replica. Ignored if `global.profile` or `REDIS_PROFILE` is set.         |
+| `redis.resources.requests.memory`           | false     | int               | 251Mi   | The memory request of the Redis replica. Ignored if `global.profile` or `REDIS_PROFILE` is set.      |
+| `redis.resources.limits.cpu`                | false     | int               | 250m    | The CPU limit of the Redis replica. Ignored if `global.profile` or `REDIS_PROFILE` is set.           |
+| `redis.resources.limits.memory`             | false     | int               | 256Mi   | The memory limit of the Redis replica. Ignored if `global.profile` or `REDIS_PROFILE` is set.        |
 
 
 To override the default Redis parameters, use the following command:
