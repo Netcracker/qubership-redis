@@ -15,7 +15,7 @@ RUN mkdir -p bin \
        -gcflags "all=-trimpath=${GOPATH}" \
        -asmflags "all=-trimpath=${GOPATH}"
 
-FROM redis:8.10.2-alpine@sha256:9f8d2d789b9a1d1e3f283f979aa9cbf393373806472e1ccd460e2f9c869b833b AS redis
+FROM redis:8.10.5-alpine@sha256:2a58d42216369bf49c5054fd0c6dd01586c1805f84af3ec93a3bcb88f8d119cd AS redis
 FROM telegraf:1.41.0-alpine@sha256:f25ea28084d19bf15374caa21efbe165c2a14f0916ccc09a61fc7a1889311c25
 
 USER root
@@ -38,7 +38,7 @@ COPY --from=redis /usr/local/bin/redis-cli /usr/bin/redis-cli
 
 COPY --from=builder /src/bin/monitoring-watcher /bin/monitoring-watcher
 USER 1001
-ENTRYPOINT /bin/monitoring-watcher
+ENTRYPOINT ["/bin/monitoring-watcher"]
 
 #ENTRYPOINT ["/sbin/tini", "--"]
 #CMD ["telegraf"]
