@@ -45,7 +45,8 @@ dbaas:
   install: true
   createIngress: false
   declarativeRegistration:
-    operatorNamespace: dbaas
+    # Defaults to the namespace derived from the DBaaS aggregator address when left empty.
+    operatorNamespace: ""
   gatewayApi:
     gatewayName: "default-external-gateway"
     gatewayNamespace: "gateway-system"

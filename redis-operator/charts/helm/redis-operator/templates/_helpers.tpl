@@ -199,6 +199,27 @@ Dictionary with:
 {{- end -}}
 
 
+{{/*
+DBaaS Operator namespace for declarative registration.
+Uses dbaas.declarativeRegistration.operatorNamespace if set, otherwise extracts
+the namespace from the DBaaS aggregator address.
+*/}}
+{{- define "dbaas.operatorNamespace" -}}
+  {{- $explicit := .Values.dbaas.declarativeRegistration.operatorNamespace -}}
+  {{- if and (ne ($explicit | toString) "<nil>") (ne ($explicit | toString) "") -}}
+    {{- $explicit -}}
+  {{- else -}}
+    {{- $address := include "fromEnv" (dict "envName" .Values.API_DBAAS_ADDRESS "default" .Values.dbaas.aggregator.dbaasAggregatorRegistrationAddress) -}}
+    {{- $pattern := "^(https?://)?[^.]+\\.([^:/]+).*$" -}}
+    {{- if regexMatch $pattern $address -}}
+      {{- regexReplaceAll $pattern $address "${2}" -}}
+    {{- else -}}
+      {{- fail (printf "Cannot derive DBaaS operator namespace from aggregator address %q. Set dbaas.declarativeRegistration.operatorNamespace explicitly." $address) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+
 {{- define "getResourcesForProfile" -}}
   {{- $flavor := default "" .dotVar | toString }}
 {{- if and (ne (.envVar | toString) "<nil>") (ne (.envVar | toString) "") -}}

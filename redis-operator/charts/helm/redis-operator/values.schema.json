@@ -129,7 +129,7 @@
           "properties": {
             "operatorNamespace": {
               "type": "string",
-              "description": "Namespace of the DBaaS Operator that reconciles the declarative PhysicalDatabase CR, used only when the cluster exposes the dbaas.netcracker.com/v1/PhysicalDatabase API."
+              "description": "Namespace of the DBaaS Operator that reconciles the declarative PhysicalDatabase CR, used only when the cluster exposes the dbaas.netcracker.com/v1/PhysicalDatabase API. When left empty, it is derived from the DBaaS aggregator address."
             }
           }
         },

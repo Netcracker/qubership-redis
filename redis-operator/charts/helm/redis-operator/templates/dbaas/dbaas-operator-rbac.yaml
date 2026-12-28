@@ -23,5 +23,5 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: dbaas-operator
-    namespace: {{ required "DBaaS operator namespace is required" .Values.dbaas.declarativeRegistration.operatorNamespace | quote }}
+    namespace: {{ include "dbaas.operatorNamespace" . | quote }}
 {{- end }}
