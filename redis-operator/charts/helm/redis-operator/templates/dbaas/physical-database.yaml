@@ -7,7 +7,7 @@ metadata:
   name: {{ .Release.Name }}-physical-db
   namespace: {{ .Release.Namespace }}
 spec:
-  operatorNamespace: {{ required "DBaaS operator namespace is required" .Values.dbaas.declarativeRegistration.operatorNamespace | quote }}
+  operatorNamespace: {{ include "dbaas.operatorNamespace" . | quote }}
   adapterAddress: {{ printf "%s://dbaas-redis-adapter.%s:%s" (ternary "https" "http" $adapterTLS) .Release.Namespace (ternary "8443" "8080" $adapterTLS) | quote }}
   credentialsSecretRef:
     name: {{ required "Adapter credentials Secret name is required" .Values.dbaas.adapter.secretName | quote }}
